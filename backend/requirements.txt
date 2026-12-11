@@ -3,3 +3,6 @@ uvicorn
 youtube-transcript-api
 pydantic
 scikit-learn
+python-dotenv
+yt-dlp
+imageio-ffmpeg
