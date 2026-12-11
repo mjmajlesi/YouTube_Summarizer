@@ -67,6 +67,14 @@ def root():
     return {"message": "Backend is running", **health()}
 
 
+@app.get("/v1/models")
+def list_models():
+    # OpenAI-style model list: silences clients probing this backend as an LLM base URL.
+    model = llm_model()
+    data = [{"id": model, "object": "model", "created": 0, "owned_by": "local"}] if model else []
+    return {"object": "list", "data": data}
+
+
 @app.post("/summarize")
 def summarize(request: SummarizeRequest):
     video_id = extract_video_id(request.url)
