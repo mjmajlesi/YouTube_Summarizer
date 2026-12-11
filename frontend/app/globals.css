@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafa;
+  --foreground: #18181b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-vazir);
   --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(52rem 26rem at 85% -8%, rgba(244, 63, 94, 0.13), transparent 62%),
+    radial-gradient(46rem 24rem at 8% -4%, rgba(124, 58, 237, 0.11), transparent 60%),
+    linear-gradient(180deg, #fdfbfb 0%, #fafafa 420px);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-vazir), "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #09090b;
+    --foreground: #fafafa;
+  }
+  body {
+    background:
+      radial-gradient(52rem 26rem at 85% -8%, rgba(244, 63, 94, 0.12), transparent 62%),
+      radial-gradient(46rem 24rem at 8% -4%, rgba(124, 58, 237, 0.13), transparent 60%),
+      linear-gradient(180deg, #0c0a12 0%, #09090b 420px);
+    background-attachment: fixed;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::selection {
+  background: rgba(244, 63, 94, 0.28);
+}
+
+/* Rendered Markdown notes (react-markdown output) */
+.notes-md { line-height: 2; font-size: 1rem; overflow-wrap: anywhere; }
+.notes-md h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.6; margin: 1.4rem 0 0.7rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e4e4e7; }
+.notes-md h2 { font-size: 1.22rem; font-weight: 800; line-height: 1.6; margin: 1.5rem 0 0.6rem; }
+.notes-md h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.6; margin: 1.1rem 0 0.45rem; }
+.notes-md p { margin: 0.5rem 0; }
+.notes-md ul { list-style: disc; padding-inline-start: 1.5rem; margin: 0.5rem 0; }
+.notes-md ol { list-style: decimal; padding-inline-start: 1.5rem; margin: 0.5rem 0; }
+.notes-md li { margin: 0.3rem 0; }
+.notes-md li > ul, .notes-md li > ol { margin: 0.25rem 0; }
+.notes-md li::marker { color: #f43f5e; font-weight: 700; }
+/* Bare timestamps were linkified to YouTube seek links — render them as compact pills. */
+.notes-md a {
+  display: inline-flex; align-items: center; direction: ltr; unicode-bidi: isolate;
+  margin: 0 0.15rem; padding: 0.02rem 0.55rem; border-radius: 999px;
+  background: rgba(244, 63, 94, 0.1); color: #be123c;
+  font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.82em; font-weight: 700;
+  text-decoration: none; transition: background 0.15s ease, color 0.15s ease;
+}
+.notes-md a:hover { background: #f43f5e; color: #fff; }
+.notes-md strong { font-weight: 800; }
+.notes-md blockquote { border-inline-start: 4px solid #f43f5e; border-radius: 0.75rem; background: rgba(244, 63, 94, 0.06); padding: 0.6rem 1rem; margin: 0.8rem 0; color: inherit; }
+.notes-md code { background: rgba(124, 58, 237, 0.1); border-radius: 0.35rem; padding: 0.08rem 0.35rem; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.85em; direction: ltr; unicode-bidi: isolate; }
+.notes-md pre { background: #131316; color: #fafafa; border-radius: 1rem; padding: 1rem 1.1rem; overflow-x: auto; margin: 0.9rem 0; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45); }
+.notes-md pre code { background: transparent; padding: 0; }
+.notes-md table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0.9rem 0; font-size: 0.9rem; }
+.notes-md th, .notes-md td { border: 1px solid #e4e4e7; padding: 0.45rem 0.75rem; text-align: start; }
+.notes-md th { background: rgba(124, 58, 237, 0.07); font-weight: 800; }
+.notes-md img { max-width: 100%; border-radius: 1rem; }
+.notes-md hr { margin: 1.25rem 0; border-color: #e4e4e7; }
+@media (prefers-color-scheme: dark) {
+  .notes-md h1 { border-bottom-color: #27272a; }
+  .notes-md a { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+  .notes-md a:hover { background: #f43f5e; color: #fff; }
+  .notes-md code { background: rgba(167, 139, 250, 0.16); }
+  .notes-md th, .notes-md td { border-color: #3f3f46; }
+  .notes-md th { background: rgba(167, 139, 250, 0.1); }
+  .notes-md hr { border-color: #27272a; }
 }
