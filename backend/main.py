@@ -53,13 +53,18 @@ def video_metadata(video_id: str) -> dict:
         return {"title": None, "author": None}
 
 
-@app.get("/")
-def root():
+@app.get("/health")
+def health():
     return {
-        "message": "Backend is running",
+        "status": "ok",
         "llm_configured": llm_configured(),
         "model": llm_model() or None,
     }
+
+
+@app.get("/")
+def root():
+    return {"message": "Backend is running", **health()}
 
 
 @app.post("/summarize")
